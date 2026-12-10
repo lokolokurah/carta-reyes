@@ -175,7 +175,7 @@ body{overflow-x:hidden;background:#fbf6e9;background-image:linear-gradient(90deg
 /* la carta aparece desde dentro */
 .wrap{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s}
 body.closed{overflow:hidden}body.closed .wrap{transform:scale(.6) translateY(80px);opacity:0}
-.sticker{float:right;width:120px;margin:-6px -6px 6px 10px;transform:rotate(8deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.sticker{float:right;width:120px;margin:-6px -6px 6px 10px;transform:rotate(8deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}.item .sticker{width:130px;margin-top:4px;position:relative;z-index:3}.item .pola{clear:both}.sticker.l{float:left;margin:4px 10px 6px -14px;transform:rotate(-8deg)}.item{clear:both}
 </style>
 </head>
 <body class="closed">
@@ -308,6 +308,7 @@ const CHAT={
 
 
 const FINAL=[['me','Bueno, majestades. ¿Qué hacemos con esta carta?'],['ga','Yo la quemaría. Un dragón de oro de 550 euros. ¿Nos ha visto cara de bancos?'],['ba','Quemadla, pero sacad antes el Quijote, que ese no se negocia y no quiero que el chaval venga a buscarme a Oriente.'],['pn','Si la quemáis, que no sea en mi chimenea. Sigo atascado del día 25.'],['el','Si se quema, el sindicato exige que no la tenga que barrer un elfo.'],['me','Votación: ¿quemamos la carta y le traemos todo igualmente, para que no sepa a quién darle las gracias?'],['ga','A favor.'],['ba','A favor. Y que los padres digan que ha sido un milagro.'],['pe','Guau. (Traducción: si hay barbacoa con las cenizas, yo me apunto.)'],['ch','¿Barbacoa? Que alguien me guarde una chuleta. Me la como boca abajo, ya sabéis que se me da bien.'],['sys','Melchor ha prendido fuego a la carta'],['me','Hecho. Ha ardido precioso. Mañana compramos todo.'],['ba','Menos el carbón. Ese ya se lo trae él.']];
+const STK={2:['st-link-baston.png',1],4:['st-link-santa.png',0],6:['st-moogle.png',1],9:['st-zelda.png',0],12:['hornet-sticker.png',1]};
 /* ---------- pintar ---------- */
 const av=k=>{const u=U[k];return `<div class="av">${u.av.startsWith('img:')?`<img src="${u.av.slice(4)}" alt="" loading="lazy">`:sp(u.av,38)}</div>`};
 const cm=r=>`<div class="cm${r[0]==='ch'?' ghost':''}">${av(r[0])}<div class="bub"><b class="n-${r[0]}">${U[r[0]].n}</b>${r[1]}</div></div>`;
@@ -315,7 +316,7 @@ const chat=list=>`<div class="chat"><div class="chat-h"><div class="gr">${av('me
 const today=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
 let h=`<div class="postal"><div>${sp('baltasar',52)}<br>CORREO REAL</div></div><div class="date hand">Almería, ${today}</div><div class="dear hand">Queridos Reyes Magos:</div><img class="sticker" src="assets/hornet-sticker.png" alt=""><div class="letter hand">${LETTER.map(p=>`<p>${p}</p>`).join('')}</div>`;
 gifts.forEach((g,i)=>{const r=((i*37)%7-3)*.7;
- h+=`<section class="item" data-g="${i}"><div class="num hand">${i+1}. ${g.t} <small>${i===0?'(el más caro)':i===gifts.length-1?'(el más barato)':''}</small></div><p class="hand" style="font-size:23px;line-height:30px">${NOTE[i]}</p>
+ h+=`<section class="item" data-g="${i}"><div class="num hand">${i+1}. ${g.t} <small>${i===0?'(el más caro)':i===gifts.length-1?'(el más barato)':''}</small></div>${STK[i]?`<img class="sticker${STK[i][1]?' l':''}" src="assets/${STK[i][0]}" alt="" loading="lazy">`:''}<p class="hand" style="font-size:23px;line-height:30px">${NOTE[i]}</p>
  <figure class="pola" style="--r:${r}deg"><span class="tape"></span>${g.imgs?`<div class="car">${g.imgs.map((u,j)=>`<img class="${j?'':'on'}" src="${u.replace('#c','')}" alt="" loading="lazy" style="${u.endsWith('#c')?'object-fit:contain;background:#fff':''}">`).join('')}<div class="dots">${g.imgs.map((u,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div></div>`:g.img?`<img src="${g.img}" alt="" loading="lazy" style="object-position:${g.pos||'center'};object-fit:${g.fit||'cover'};background:#fff">`:`<div class="gfx">${sp(g.sp,140)}</div>`}<figcaption>${['¡Esto!','Por favor','Mirad qué bonito','Sí, este','Este mismo','Atención'][i%6]}</figcaption></figure>
  <div class="info"><span class="price">${g.p}</span><div>${g.d}</div>${g.l.map(l=>`<a class="lnk" href="${l[1]}" target="_blank" rel="noopener">${sp('link',18)}${l[0]}</a>`).join('')}${g.alt?`<div class="alt">${sp('coin',22)}<div>${g.alt}${g.l2?` <a href="${g.l2[1]}" target="_blank" rel="noopener">${g.l2[0]}</a>`:''}</div></div>`:''}</div>
  <div class="cm-h">Se han colado en la carta:</div>${CM[i].map(cm).join('')}</section>`;
