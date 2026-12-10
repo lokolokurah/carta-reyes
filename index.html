@@ -358,7 +358,7 @@ $('#seal').onclick=()=>{const E=$('#env');if(E.dataset.go)return;E.dataset.go=1;
  E.classList.add('s1');setTimeout(()=>E.classList.add('s2'),350);setTimeout(()=>E.classList.add('s3'),1000);
  setTimeout(()=>{scrollTo(0,0);E.classList.add('s4');document.body.classList.remove('closed')},1900);setTimeout(()=>E.remove(),3100)};
 
-setTimeout(()=>toast('Melchor, Gaspar y Baltasar están leyendo tu carta'),900);
+
 
 /* ---------- nieve continua ---------- */
 (()=>{const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.round(innerWidth/5)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1.2+Math.random()*3,v:.6+Math.random()*1.4,w:Math.random()*6}))};rs();addEventListener('resize',rs);
