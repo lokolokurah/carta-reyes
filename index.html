@@ -308,7 +308,7 @@ const CHAT={
 
 
 const FINAL=[['me','Bueno, majestades. ¿Qué hacemos con esta carta?'],['ga','Yo la quemaría. Un dragón de oro de 550 euros. ¿Nos ha visto cara de bancos?'],['ba','Quemadla, pero sacad antes el Quijote, que ese no se negocia y no quiero que el chaval venga a buscarme a Oriente.'],['pn','Si la quemáis, que no sea en mi chimenea. Sigo atascado del día 25.'],['el','Si se quema, el sindicato exige que no la tenga que barrer un elfo.'],['me','Votación: ¿quemamos la carta y le traemos todo igualmente, para que no sepa a quién darle las gracias?'],['ga','A favor.'],['ba','A favor. Y que los padres digan que ha sido un milagro.'],['pe','Guau. (Traducción: si hay barbacoa con las cenizas, yo me apunto.)'],['ch','¿Barbacoa? Que alguien me guarde una chuleta. Me la como boca abajo, ya sabéis que se me da bien.'],['sys','Melchor ha prendido fuego a la carta'],['me','Hecho. Ha ardido precioso. Mañana compramos todo.'],['ba','Menos el carbón. Ese ya se lo trae él.']];
-const STK={2:['st-link-baston.png',1],4:['st-link-santa.png',0],6:['st-moogle.png',1],9:['st-zelda.png',0],12:['hornet-sticker.png',1]};
+const STK={2:['st-link-baston.png',1],4:['st-link-santa.png',0],6:['st-moogle.png',1],9:['st-zelda.png',0]};
 /* ---------- pintar ---------- */
 const av=k=>{const u=U[k];return `<div class="av">${u.av.startsWith('img:')?`<img src="${u.av.slice(4)}" alt="" loading="lazy">`:sp(u.av,38)}</div>`};
 const cm=r=>`<div class="cm${r[0]==='ch'?' ghost':''}">${av(r[0])}<div class="bub"><b class="n-${r[0]}">${U[r[0]].n}</b>${r[1]}</div></div>`;
