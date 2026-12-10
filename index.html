@@ -134,6 +134,22 @@ body{overflow-x:hidden;background:#fbf6e9;background-image:linear-gradient(90deg
 .ghost .bub b{color:#6a6fd1}
 @keyframes float{50%{transform:translateY(-4px)}}
 .gmsg{background:rgba(235,242,255,.95);font-style:italic;box-shadow:0 0 12px rgba(170,200,255,.7)}.n-ch{color:#6a6fd1}
+
+/* sobre */
+.env{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:#efe6d2 radial-gradient(circle at 50% 40%,#fbf6e9,#e6dac0);transition:opacity .6s .9s}
+.env.open{opacity:0;pointer-events:none}
+.env .box{position:relative;width:min(340px,86vw);aspect-ratio:3/2;background:#e9d6a8;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.35);perspective:900px}
+.env .box::before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(32deg,transparent 49.5%,#d8c08a 50%,#e2cc97 60%,transparent 60.5%),linear-gradient(-32deg,transparent 49.5%,#d8c08a 50%,#e2cc97 60%,transparent 60.5%)}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top;transition:transform .7s ease-in;z-index:2}
+.flap::before{content:"";position:absolute;inset:0;background:#dcc48c;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.env.open .flap{transform:rotateX(180deg)}
+.env .to{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:700 26px/1.15 Caveat,cursive;color:var(--pen);z-index:1}
+.seal{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0435a,#a00d26 60%,#6d0618);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 -4px 6px rgba(0,0,0,.3);display:grid;place-items:center;animation:sealp 1.6s infinite;transition:transform .4s,opacity .4s}
+.seal svg{width:54px;height:54px;opacity:.85;filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}
+@keyframes sealp{50%{transform:scale(1.07)}}
+.env.open .seal{transform:scale(1.6);opacity:0}
+.env .hint{position:absolute;bottom:-46px;left:0;right:0;text-align:center;font:600 15px Fredoka;color:#7a5a2a}
+.sticker{float:right;width:120px;margin:-6px -6px 6px 10px;transform:rotate(8deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 </style>
 </head>
 <body>
@@ -172,6 +188,7 @@ body{overflow-x:hidden;background:#fbf6e9;background-image:linear-gradient(90deg
  <symbol id="s-baltasar" viewBox="0 0 64 64"><path d="M12 26q0-18 20-18t20 18z" fill="#0f7a3d"/><path d="M14 24q18-8 36 0" stroke="#ffc83d" stroke-width="3" fill="none"/><path d="M32 4l4 6h-8z" fill="#ffc83d"/><circle cx="32" cy="16" r="3.5" fill="#c8102e" stroke="#ffc83d" stroke-width="1.5"/><circle cx="32" cy="38" r="14" fill="#5a3520"/><path d="M19 42c1 12 7 18 13 18s12-6 13-18c-3 3-6 4-8 2-3 2-7 2-10 0-2 2-5 1-8-2z" fill="#1d1d22"/><circle cx="27" cy="36" r="2.3" fill="#fff"/><circle cx="37" cy="36" r="2.3" fill="#fff"/><circle cx="27" cy="36" r="1.2" fill="#111"/><circle cx="37" cy="36" r="1.2" fill="#111"/><path d="M26 47q6 4 12 0" stroke="#e7b6a0" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="40" r="2" fill="#ffc83d"/><circle cx="46" cy="40" r="2" fill="#ffc83d"/></symbol>
 </svg>
 
+<div class="env" id="env"><div class="box"><div class="flap"></div><div class="to">Para los Reyes <span class="fix"><span class="cal">Cal</span>vos<span class="patch" style="font-size:18px;top:-20px">Magos</span></span></div><button class="seal" id="seal" aria-label="Abrir la carta"><svg class="sp"><use href="#s-star"/></svg></button><div class="hint">Rompe el lacre</div></div></div>
 <canvas class="snow" id="snow"></canvas>
 <audio id="song" src="assets/cancion.mp3" loop preload="auto"></audio>
 <div class="vinyl" id="vinyl"><div class="disc"><img src="assets/avatar.jpg" alt=""></div></div>
@@ -263,7 +280,7 @@ const av=k=>{const u=U[k];return `<div class="av">${u.av.startsWith('img:')?`<im
 const cm=r=>`<div class="cm${r[0]==='ch'?' ghost':''}">${av(r[0])}<div class="bub"><b class="n-${r[0]}">${U[r[0]].n}</b>${r[1]}</div></div>`;
 const chat=list=>`<div class="chat"><div class="chat-h"><div class="gr">${av('me')}${av('ga')}${av('ba')}</div><div style="margin-left:12px"><b>Reyes Magos (oficial)</b><small>Melchor, Gaspar, Baltasar${['pn','el','pe','ch'].filter(k=>list.some(m=>m[0]===k)).map(k=>', '+U[k].n).join('')}</small></div></div><div class="chat-b">${list.map(m=>m[0]==='sys'?`<div class="cmsg sys">${m[1]}</div>`:`<div class="cmsg ${m[0]==='ba'?'r':''}${m[0]==='ch'?' gmsg':''}"><b class="n-${m[0]}">${U[m[0]].n}</b>${m[1]}</div>`).join('')}</div></div>`;
 const today=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
-let h=`<div class="postal"><div>${sp('baltasar',52)}<br>CORREO REAL</div></div><div class="date hand">Almería, ${today}</div><div class="dear hand">Queridos Reyes Magos:</div><div class="letter hand">${LETTER.map(p=>`<p>${p}</p>`).join('')}</div>`;
+let h=`<div class="postal"><div>${sp('baltasar',52)}<br>CORREO REAL</div></div><div class="date hand">Almería, ${today}</div><div class="dear hand">Queridos Reyes Magos:</div><img class="sticker" src="assets/hornet-sticker.png" alt=""><div class="letter hand">${LETTER.map(p=>`<p>${p}</p>`).join('')}</div>`;
 gifts.forEach((g,i)=>{const r=((i*37)%7-3)*.7;
  h+=`<section class="item" data-g="${i}"><div class="num hand">${i+1}. ${g.t} <small>${i===0?'(el más caro)':i===gifts.length-1?'(el más barato)':''}</small></div><p class="hand" style="font-size:23px;line-height:30px">${NOTE[i]}</p>
  <figure class="pola" style="--r:${r}deg"><span class="tape"></span>${g.imgs?`<div class="car">${g.imgs.map((u,j)=>`<img class="${j?'':'on'}" src="${u.replace('#c','')}" alt="" loading="lazy" style="${u.endsWith('#c')?'object-fit:contain;background:#fff':''}">`).join('')}<div class="dots">${g.imgs.map((u,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div></div>`:g.img?`<img src="${g.img}" alt="" loading="lazy" style="object-position:${g.pos||'center'};object-fit:${g.fit||'cover'};background:#fff">`:`<div class="gfx">${sp(g.sp,140)}</div>`}<figcaption>${['¡Esto!','Por favor','Mirad qué bonito','Sí, este','Este mismo','Atención'][i%6]}</figcaption></figure>
@@ -300,7 +317,8 @@ function spawnNote(){const r=vin.getBoundingClientRect(),n=document.createElemen
 function playing(on){vin.classList.toggle('on',on);clearInterval(noteIv);if(on)noteIv=setInterval(spawnNote,380)}
 song.volume=.8;song.addEventListener('play',()=>playing(true));song.addEventListener('pause',()=>playing(false));
 let starting=false;const tryPlay=()=>{if(!song.paused||starting)return;starting=true;song.play().then(()=>{starting=false}).catch(()=>{starting=false})};
-tryPlay();['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,tryPlay,{passive:true}));
+$('#seal').onclick=()=>{song.currentTime=0;tryPlay();$('#env').classList.add('open');setTimeout(()=>$('#env').remove(),1700)};
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,tryPlay,{passive:true}));
 
 setTimeout(()=>toast('Melchor, Gaspar y Baltasar están leyendo tu carta'),900);
 
