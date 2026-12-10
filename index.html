@@ -361,8 +361,8 @@ $('#seal').onclick=()=>{const E=$('#env');if(E.dataset.go)return;E.dataset.go=1;
 setTimeout(()=>toast('Melchor, Gaspar y Baltasar están leyendo tu carta'),900);
 
 /* ---------- nieve continua ---------- */
-(()=>{const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.round(innerWidth/5)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.8+Math.random()*2.6,v:.6+Math.random()*1.4,w:Math.random()*6}))};rs();addEventListener('resize',rs);
- setInterval(()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(150,180,220,.55)';fl.forEach(f=>{f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()})},33)})();
+(()=>{const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.round(innerWidth/5)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1.2+Math.random()*3,v:.6+Math.random()*1.4,w:Math.random()*6}))};rs();addEventListener('resize',rs);
+ setInterval(()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(110,150,210,.75)';fl.forEach(f=>{f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()})},33)})();
 }
 </script>
 </body>
