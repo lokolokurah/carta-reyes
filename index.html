@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1450">
+<title>Carta a los Reyes (Calvos) Magos 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--dred:#7a0a1c;--grn:#0f7a3d;--gold:#d9a514;--ink:#1d1d22;--mut:#6b6b78;--paper:#fbf6e9;--line:#e6dcc4;--pen:#1f3a7a}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+body{font:16px/1.45 Fredoka,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 60% at 50% 0,#3b1d6e,#140d2c 75%) fixed;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sp{display:inline-block;vertical-align:middle;flex:none}
+.hand{font-family:Caveat,cursive;color:var(--pen)}
+.wrap{max-width:680px;margin:0 auto;padding:16px 10px 40px}
+.stars{text-align:center;color:#fff;padding:18px 10px 6px}
+.stars h1{font-size:28px;line-height:1.1;margin-top:6px}
+.stars p{opacity:.75;font-size:14px}
+.mus{margin-left:auto;background:#eee;color:#333;white-space:nowrap;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600}
+/* papel */
+.paper{position:relative;background:var(--paper);border-radius:6px;padding:26px 18px 30px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5);background-image:linear-gradient(90deg,transparent 22px,#f0b4b4 22px,#f0b4b4 23px,transparent 23px),repeating-linear-gradient(transparent 0 33px,#dbe4f3 33px 34px)}
+.paper::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(circle at 8px 12px,transparent 7px,var(--paper) 7.5px) repeat-x;background-size:16px 12px}
+.date{text-align:right;font-size:22px}
+.dear{font-size:36px;font-weight:700;margin:6px 0 4px}
+.letter p{font-size:24px;line-height:34px}
+.item{margin:26px 0 10px}
+.num{font-size:30px;font-weight:700;line-height:1.1}
+.num small{font-size:22px;color:var(--red);font-weight:500}
+.pola{position:relative;background:#fff;padding:9px 9px 34px;box-shadow:0 6px 18px rgba(0,0,0,.18);margin:12px auto 6px;max-width:94%;transform:rotate(var(--r,-1.5deg))}
+.pola img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd}
+.pola .gfx{display:grid;place-items:center;aspect-ratio:4/3;background:radial-gradient(circle,#7a1630,#2a0716)}.pola .gfx svg{width:45%;height:45%}
+.pola figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:600 22px Caveat,cursive;color:#333}
+.tape{position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(255,230,150,.75);transform:rotate(2deg)}
+.stamp{position:absolute;right:8px;top:14px;z-index:2;font:700 22px Fredoka;padding:4px 12px;border:4px solid;border-radius:10px;transform:rotate(-14deg);background:rgba(255,255,255,.85);animation:stp .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp.thx{color:#0f7a3d}.stamp.coal{color:#1d1d22}
+@keyframes stp{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
+.info{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.price{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--red);padding:2px 10px;border-radius:20px;margin-bottom:6px}
+.lnk{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #efe6d2;text-decoration:none;color:#0b57d0}
+.alt{display:flex;gap:8px;align-items:flex-start;background:#fff4cf;border-radius:10px;padding:7px 9px;margin-top:6px}
+.votes{display:flex;gap:8px;margin:10px 0 4px}
+.votes button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:9px;font-weight:600;font-size:14.5px;background:#fff;border:2px solid var(--line)}
+.votes .thx.on{background:#e3f4ea;border-color:#0f7a3d;color:#0f7a3d}.votes .coal.on{background:#2b2b33;border-color:#2b2b33;color:#fff}
+/* comentarios colados */
+.cm-h{font:700 20px Caveat,cursive;color:var(--red);margin:12px 0 4px}
+.cm{display:flex;gap:8px;align-items:flex-end;margin:7px 0;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:#fff;border:2px solid #eadfcd}
+.av img{width:100%;height:100%;object-fit:cover}.av svg{width:38px;height:38px}
+.av.talk{animation:bob .25s 3}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-5deg)}}
+.bub{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:7px 11px;font-size:15px;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.bub b{display:block;font-size:12.5px}
+/* chat de los Reyes */
+.chat{margin:22px -6px 10px -14px;background:#e9e1d3;border-radius:16px;overflow:hidden;border:1px solid #d9ccb3;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.chat-h{display:flex;align-items:center;gap:10px;background:#0f6e47;color:#fff;padding:9px 12px}
+.chat-h .gr{display:flex}.chat-h .gr .av{width:30px;height:30px;margin-right:-8px;border-width:1.5px}.chat-h .gr .av svg{width:27px;height:27px}
+.chat-h b{display:block;font-size:15px}.chat-h small{font-size:12px;opacity:.85}
+.chat-b{padding:8px 10px 10px}
+.cmsg{max-width:86%;margin:5px 0;padding:6px 10px 7px;border-radius:12px;background:#fff;font-size:15px;width:fit-content;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.cmsg b{display:block;font-size:12.5px}
+.cmsg.r{margin-left:auto;background:#d9fdd3}
+.cmsg.sys{margin:8px auto;background:#fff3c4;font-size:12.5px;text-align:center}
+.n-me{color:#a07000}.n-ga{color:#b3261e}.n-ba{color:#0f6e47}.n-pn{color:#c8102e}.n-mn{color:#b0306a}.n-el{color:#0f7a3d}.n-pe{color:#7a4a1e}
+.sign{font-size:26px;margin-top:28px;line-height:1.2}
+.pd{font-size:22px;margin-top:16px}
+.verdict{margin-top:18px;background:#fff;border:3px double var(--gold);border-radius:14px;padding:14px;text-align:center}
+.verdict .big{font-size:26px;font-weight:700;color:var(--dred)}
+.foot{font-size:12px;color:#c9c0e0;text-align:center;margin:18px 0}
+/* entrada */
+.gate{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 50% 0,#3b1d6e,#120d2c 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.gate .kings{display:flex;gap:6px}.gate .kings svg{width:76px;height:76px}
+.gate h2{font-size:30px;line-height:1.1;margin:14px 0 6px}
+.gate p{opacity:.85;max-width:340px}
+.gate .go{margin-top:22px;background:var(--grn);color:#fff;font-weight:700;font-size:18px;padding:14px 26px;border-radius:16px;box-shadow:0 4px 0 #064d25;display:flex;gap:8px;align-items:center}
+.gate .mute{margin-top:12px;font-size:14px;opacity:.75;text-decoration:underline}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #ddd;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bar .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;white-space:nowrap}
+.bar span{display:flex;align-items:center;gap:4px}
+.bar .end{background:var(--red);color:#fff;border-radius:20px;padding:7px 14px}
+.toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%) translateY(20px);z-index:15;background:rgba(20,20,30,.92);color:#fff;font-size:14px;padding:9px 15px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:21}
+
+.stars{padding-top:104px!important}.stars h1{font-size:30px;margin-top:0}
+.fix{position:relative;display:inline-block}
+.cal{position:relative}
+.cal::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:5px;background:#ff3b4f;border-radius:3px;transform:rotate(-8deg);box-shadow:0 -5px 0 -1px #ff3b4f}
+.patch{position:absolute;left:8%;top:-30px;transform:rotate(-7deg);background:#f3dfae;color:#5a2d0c;font:700 24px Caveat,cursive;padding:0 12px;border:2px solid #c9a35b;border-radius:3px;box-shadow:0 4px 8px rgba(0,0,0,.4);white-space:nowrap}
+.patch::before,.patch::after{content:"";position:absolute;top:-8px;width:26px;height:14px;background:rgba(255,255,255,.55)}
+.patch::before{left:-10px;transform:rotate(-30deg)}.patch::after{right:-10px;transform:rotate(30deg)}
+/* vinilo */
+.vinyl{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:12px;z-index:30;width:86px;height:86px}
+.disc{pointer-events:none;width:100%;height:100%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1e1e24 2px 4px);box-shadow:0 6px 18px rgba(0,0,0,.6),inset 0 0 0 2px #333;display:grid;place-items:center;animation:spin 3.2s linear infinite}
+
+.disc::after{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 60%,rgba(255,255,255,.1))}
+.disc img{width:66%;height:66%;border-radius:50%;object-fit:cover;border:3px solid #c8102e}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl .tap{position:absolute;top:92px;right:-4px;background:#c8102e;color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:12px;white-space:nowrap;animation:pul 1s infinite}
+.vinyl.on .tap{display:none}
+@keyframes pul{50%{transform:scale(1.08)}}
+.note{position:fixed;z-index:29;pointer-events:none;width:30px;height:30px;animation:fly var(--d,2s) ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--s,1.3)) rotate(var(--rt));opacity:0;filter:blur(2px)}}
+.snow{z-index:28}
+.bar .end{margin-left:auto}
+
+body{overflow-x:hidden;background:#fbf6e9;background-image:linear-gradient(90deg,transparent 30px,#f0b4b4 30px,#f0b4b4 31px,transparent 31px),repeating-linear-gradient(transparent 0 33px,#dbe4f3 33px 34px);background-attachment:local}
+.wrap{max-width:680px;padding:0 14px 40px 40px}
+.paper{background:none;box-shadow:none;padding:0;border-radius:0}
+.paper::before{display:none}
+.stars{padding:18px 0 4px 0!important;text-align:left;color:var(--pen)}
+.stars h1{font:700 34px/1.1 Caveat,cursive;padding-top:14px;color:var(--pen)}
+.patch{left:-6%;top:-22px;font-size:22px}
+.foot{color:#8a8274}
+.snow{z-index:28}
+.deco{position:absolute;pointer-events:none;z-index:0}
+.holly{width:70px;height:70px}
+.stain{width:150px;height:150px;border-radius:50%;border:9px solid rgba(160,110,50,.13);box-shadow:inset 0 0 0 3px rgba(160,110,50,.07);filter:blur(.4px)}
+.postal{position:relative;float:right;width:82px;height:96px;margin:0 0 8px 12px;background:#fff;padding:5px;transform:rotate(4deg);box-shadow:0 2px 6px rgba(0,0,0,.2);border:3px dashed #e8dcc0;outline:4px solid #fff}
+.postal div{height:100%;background:#0f6e47;display:grid;place-items:center;color:#ffc83d;font:700 12px Fredoka;text-align:center;line-height:1}
+.postal svg{width:52px;height:52px}
+.doodle{color:var(--red);font:700 26px Caveat,cursive;transform:rotate(-6deg);display:inline-block}
+.car{position:relative;aspect-ratio:4/3;background:#111}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 4s ease-out}
+.car img.on{opacity:1;transform:scale(1)}
+.car .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:1}
+.car .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5)}.car .dots i.on{background:#fff}
+.ghost .av{position:relative;overflow:visible;opacity:.88;border-color:#d9e6ff;box-shadow:0 0 14px 4px rgba(170,200,255,.7);animation:float 3s ease-in-out infinite}
+.ghost .av img{border-radius:50%;filter:saturate(.6) brightness(1.1)}
+.ghost .av::before{content:"";position:absolute;top:-11px;left:50%;width:30px;height:9px;margin-left:-15px;border:3px solid #ffd75e;border-radius:50%;box-shadow:0 0 8px #ffd75e}
+.ghost .bub{background:rgba(235,242,255,.85);border-color:#cddcff;font-style:italic;box-shadow:0 0 16px rgba(170,200,255,.6)}
+.ghost .bub b{color:#6a6fd1}
+@keyframes float{50%{transform:translateY(-4px)}}
+.gmsg{background:rgba(235,242,255,.95);font-style:italic;box-shadow:0 0 12px rgba(170,200,255,.7)}.n-ch{color:#6a6fd1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s-gift" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#d62839"/><rect x="8" y="30" width="48" height="4" fill="#000" opacity=".15"/><rect x="5" y="18" width="54" height="12" rx="3" fill="#ef3e4f"/><rect x="28" y="18" width="8" height="40" fill="#ffc83d"/><path d="M32 18c-6-10-18-10-16-3 1 4 10 4 16 3zm0 0c6-10 18-10 16-3-1 4-10 4-16 3z" fill="#ffc83d" stroke="#e0a400" stroke-width="2"/><rect x="11" y="20" width="10" height="3" rx="1.5" fill="#fff" opacity=".35"/></symbol>
+ <symbol id="s-coal" viewBox="0 0 64 64"><path d="M10 40l8-18 14-6 16 5 8 15-6 14-18 4-16-5z" fill="#2b2b33"/><path d="M18 22l14-6 16 5-10 8-14-1z" fill="#4a4a57"/><path d="M38 29l10-8 8 15-12 2z" fill="#3a3a45"/><circle cx="24" cy="38" r="2.2" fill="#ff6b35"/><circle cx="40" cy="45" r="1.6" fill="#ffa84d"/><circle cx="30" cy="50" r="1.2" fill="#ff6b35"/></symbol>
+ <symbol id="s-candy" viewBox="0 0 64 64"><path d="M24 58V24a9 9 0 0 1 18 0v5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M24 58V24a9 9 0 0 1 18 0v5" fill="none" stroke="#d62839" stroke-width="9" stroke-dasharray="5 6"/></symbol>
+ <symbol id="s-star" viewBox="0 0 64 64"><path d="M32 4l8 18 19 2-14 13 4 19-17-10-17 10 4-19L5 24l19-2z" fill="#ffc83d" stroke="#e09b00" stroke-width="2" stroke-linejoin="round"/><path d="M27 22l5-11 3 8z" fill="#fff6c9"/></symbol>
+ <symbol id="s-santa" viewBox="0 0 64 64"><path d="M12 26C14 10 30 4 44 10l12 16-6 2z" fill="#d62839"/><circle cx="54" cy="28" r="5" fill="#fff"/><circle cx="31" cy="38" r="13" fill="#f6c6a3"/><rect x="10" y="23" width="42" height="8" rx="4" fill="#fff"/><path d="M14 40c0 16 10 22 17 22s17-6 17-22c-4 4-8 5-10 3-3 3-11 3-14 0-2 2-6 1-10-3z" fill="#fff"/><circle cx="26" cy="36" r="2" fill="#222"/><circle cx="36" cy="36" r="2" fill="#222"/><circle cx="31" cy="41" r="3" fill="#ec8f7a"/><path d="M24 46q7-4 14 0" stroke="#ddd" stroke-width="3" fill="none"/></symbol>
+ <symbol id="s-deer" viewBox="0 0 64 64"><path d="M20 22l-6-14m6 14l-10-4m10 4l-4-14M44 22l6-14m-6 14l10-4m-10 4l4-14" stroke="#7a4a1e" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="14" cy="28" rx="7" ry="3.5" fill="#a86b3c" transform="rotate(-25 14 28)"/><ellipse cx="50" cy="28" rx="7" ry="3.5" fill="#a86b3c" transform="rotate(25 50 28)"/><ellipse cx="32" cy="38" rx="16" ry="18" fill="#a86b3c"/><ellipse cx="32" cy="48" rx="10" ry="8" fill="#d9a57a"/><circle cx="26" cy="34" r="2.4" fill="#222"/><circle cx="38" cy="34" r="2.4" fill="#222"/><circle cx="32" cy="45" r="5.5" fill="#ff2a3d"/><circle cx="30" cy="43" r="1.6" fill="#fff" opacity=".8"/></symbol>
+ <symbol id="s-mrs" viewBox="0 0 64 64"><circle cx="32" cy="12" r="8" fill="#eee"/><circle cx="32" cy="34" r="20" fill="#eee"/><path d="M14 64q18-14 36 0" fill="#d62839"/><circle cx="32" cy="38" r="15" fill="#f6c6a3"/><g fill="none" stroke="#555" stroke-width="1.6"><circle cx="26" cy="37" r="4"/><circle cx="38" cy="37" r="4"/><path d="M30 37h4"/></g><circle cx="26" cy="37" r="1.4"/><circle cx="38" cy="37" r="1.4"/><circle cx="21" cy="44" r="2.5" fill="#f4a0a0"/><circle cx="43" cy="44" r="2.5" fill="#f4a0a0"/><path d="M27 46q5 4 10 0" stroke="#b44" stroke-width="2" fill="none"/></symbol>
+ <symbol id="s-elf" viewBox="0 0 64 64"><path d="M16 26L40 3l8 23z" fill="#0f7a3d"/><circle cx="40" cy="4" r="3.5" fill="#ffc83d"/><path d="M6 34l12-5v11zM58 34l-12-5v11z" fill="#f6c6a3"/><circle cx="32" cy="39" r="15" fill="#f6c6a3"/><rect x="14" y="24" width="36" height="6" rx="3" fill="#d62839"/><circle cx="27" cy="38" r="2" fill="#222"/><circle cx="37" cy="38" r="2" fill="#222"/><path d="M26 45q6 5 12 0" stroke="#a33" stroke-width="2" fill="none"/></symbol>
+ <symbol id="s-sleigh" viewBox="0 0 64 40"><path d="M6 32h44q8 0 10-7" stroke="#ffc83d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 28V12h9q4 8 14 8h15l-5 8z" fill="#d62839"/><rect x="20" y="3" width="13" height="11" rx="2" fill="#0f7a3d"/><path d="M26.5 3v11" stroke="#ffc83d" stroke-width="2"/></symbol>
+ <symbol id="s-pin" viewBox="0 0 32 40"><path d="M16 38C6 24 4 20 4 14a12 12 0 0 1 24 0c0 6-2 10-12 24z" fill="#d62839"/><circle cx="16" cy="14" r="5" fill="#fff"/></symbol>
+ <symbol id="s-phone" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+ <symbol id="s-lock" viewBox="0 0 64 64"><path d="M20 30v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#d4d8e0" stroke-width="6"/><rect x="11" y="28" width="42" height="30" rx="7" fill="#ffc83d"/><rect x="11" y="28" width="42" height="9" rx="5" fill="#ffe08a"/><circle cx="32" cy="42" r="4.5" fill="#7a5200"/><rect x="30" y="44" width="4" height="8" rx="2" fill="#7a5200"/></symbol>
+ <symbol id="s-bubble" viewBox="0 0 64 64"><path d="M32 9C17 9 6 18 6 30c0 6 3 11 8 15l-3 10 12-6c3 1 6 1 9 1 15 0 26-9 26-20S47 9 32 9z" fill="#fff"/><circle cx="21" cy="30" r="3.6" fill="#1d9e50"/><circle cx="32" cy="30" r="3.6" fill="#1d9e50"/><circle cx="43" cy="30" r="3.6" fill="#1d9e50"/></symbol>
+ <symbol id="s-map" viewBox="0 0 64 64"><path d="M6 14l17-6 18 6 17-6v42l-17 6-18-6-17 6z" fill="#f2f8ff"/><path d="M23 8v42M41 14v42" stroke="#b5d3ee" stroke-width="2"/><path d="M11 42q10-12 21-6t16-8" stroke="#d62839" stroke-width="3" fill="none" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M48 10c-5 0-8.5 3.4-8.5 7.6C39.5 23 48 31 48 31s8.5-8 8.5-13.4C56.5 13.4 53 10 48 10z" fill="#d62839"/><circle cx="48" cy="17.5" r="3.2" fill="#fff"/></symbol>
+ <symbol id="s-sat" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="3" y="26" width="17" height="12" rx="1.5" fill="#8ec5ff"/><rect x="44" y="26" width="17" height="12" rx="1.5" fill="#8ec5ff"/><path d="M8 26v12M14 26v12M49 26v12M55 26v12" stroke="#4a8fd8" stroke-width="1.5"/><rect x="22" y="24" width="20" height="16" rx="3" fill="#ffc83d"/></g><path d="M42 14a9 9 0 0 1 8 8M44 6a17 17 0 0 1 14 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="s-timer" viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#fff" stroke="#3b2b6e" stroke-width="5"/><rect x="25" y="3" width="14" height="7" rx="3" fill="#3b2b6e"/><path d="M32 36V21" stroke="#d62839" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="36" r="3.5" fill="#3b2b6e"/></symbol>
+ <symbol id="s-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="s-coin" viewBox="0 0 64 64"><circle cx="32" cy="34" r="26" fill="#e09b00"/><circle cx="32" cy="30" r="26" fill="#ffc83d"/><circle cx="32" cy="30" r="18" fill="none" stroke="#e09b00" stroke-width="3"/><path d="M38 21a10 10 0 1 0 0 18M21 27h14M21 33h14" stroke="#a86f00" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="s-wa" viewBox="0 0 64 64"><path d="M32 6a26 26 0 0 0-22 40L6 58l12-4A26 26 0 1 0 32 6z" fill="#fff"/><path d="M24 19c-2.5 0-4.5 3.5-3.5 8 2 7.5 9.5 15 17 17 4.5 1 7.5-1 7.5-3.5l-1-3-6.5-2.5-2.5 3.5c-4-2-7.5-5.5-9.5-9.5l3.5-2.5-2-6.5z" fill="#25d366"/></symbol>
+ <symbol id="s-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#34c759" stroke="#fff" stroke-width="1.5"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="s-scroll" viewBox="0 0 64 64"><rect x="13" y="8" width="38" height="48" rx="5" fill="#fffaf0"/><path d="M20 20h24M20 28h24M20 36h14" stroke="#c9a66b" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="45" r="8" fill="#d62839"/><path d="M40.5 45l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="s-sweater" viewBox="0 0 64 64"><path d="M22 8l-14 8-4 22 9 2 2-14v32h34V26l2 14 9-2-4-22-14-8q-10 8-20 0z" fill="#c8102e"/><path d="M22 8q10 8 20 0" stroke="#7a0a1c" stroke-width="3" fill="none"/><path d="M15 30h34M15 44h34" stroke="#fff" stroke-width="3"/><path d="M19 37l4-3 4 3 4-3 4 3 4-3 4 3 4-3" stroke="#ffc83d" stroke-width="2" fill="none"/><circle cx="32" cy="52" r="3" fill="#fff"/><circle cx="22" cy="52" r="2" fill="#fff"/><circle cx="42" cy="52" r="2" fill="#fff"/><rect x="15" y="56" width="34" height="4" fill="#7a0a1c"/></symbol>
+ <symbol id="s-spire" viewBox="0 0 64 64"><path d="M32 4l10 18H22z" fill="#8f5bd6"/><rect x="24" y="22" width="16" height="34" fill="#5a3a9a"/><rect x="28" y="30" width="8" height="8" rx="4" fill="#ffc83d"/><rect x="18" y="54" width="28" height="6" rx="2" fill="#3b2b6e"/><g transform="rotate(-14 14 40)"><rect x="4" y="28" width="16" height="22" rx="2" fill="#fff" stroke="#c8102e" stroke-width="2"/><path d="M12 33l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#c8102e"/></g><g transform="rotate(14 50 40)"><rect x="44" y="28" width="16" height="22" rx="2" fill="#fff" stroke="#1d8a46" stroke-width="2"/><path d="M52 33v12M47 39h10" stroke="#1d8a46" stroke-width="3"/></g></symbol>
+ <symbol id="s-bulb" viewBox="0 0 64 64"><path d="M32 6a18 18 0 0 0-10 33v7h20v-7A18 18 0 0 0 32 6z" fill="#ffc83d"/><rect x="23" y="47" width="18" height="10" rx="3" fill="#8a8a95"/><path d="M26 30l6-6 6 6" stroke="#fff6c9" stroke-width="3" fill="none"/></symbol>
+ <symbol id="s-note" viewBox="0 0 32 32"><path d="M12 4l16-3v20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M12 4v20" stroke="currentColor" stroke-width="3.2"/><ellipse cx="8" cy="24" rx="5.5" ry="4.2" fill="currentColor" transform="rotate(-20 8 24)"/><ellipse cx="24" cy="21" rx="5.5" ry="4.2" fill="currentColor" transform="rotate(-20 24 21)"/></symbol>
+ <symbol id="s-note1" viewBox="0 0 32 32"><path d="M18 3v20" stroke="currentColor" stroke-width="3.2"/><path d="M18 3q10 4 8 12" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="13" cy="24" rx="6" ry="4.6" fill="currentColor" transform="rotate(-20 13 24)"/></symbol>
+ <symbol id="s-holly" viewBox="0 0 64 64"><path d="M30 34C18 30 10 18 14 8c4 6 10 4 12 10 2-6 8-6 10-2-6 4-2 12-6 18z" fill="#1d8a46"/><path d="M34 34c12-4 20-16 16-26-4 6-10 4-12 10-2-6-8-6-10-2 6 4 2 12 6 18z" fill="#0f6e3b"/><circle cx="28" cy="38" r="6" fill="#c8102e"/><circle cx="38" cy="40" r="6" fill="#e0263f"/><circle cx="32" cy="48" r="6" fill="#b30d29"/><circle cx="26" cy="36" r="1.8" fill="#fff" opacity=".7"/></symbol>
+ <symbol id="s-house" viewBox="0 0 64 64"><path d="M10 30L32 10l22 20v24H10z" fill="#fff"/><path d="M6 32L32 8l26 24" stroke="#ffc83d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="38" width="12" height="16" rx="2" fill="#d62839"/></symbol>
+
+ <symbol id="s-melchor" viewBox="0 0 64 64"><path d="M16 22l4-14 7 8 5-10 5 10 7-8 4 14z" fill="#ffc83d" stroke="#d9a514" stroke-width="1.5"/><circle cx="32" cy="12" r="2.5" fill="#c8102e"/><rect x="15" y="20" width="34" height="6" rx="2" fill="#d9a514"/><circle cx="32" cy="36" r="13" fill="#f6d2b8"/><path d="M15 36c0 18 9 26 17 26s17-8 17-26c-4 5-9 6-11 4-3 3-9 3-12 0-2 2-7 1-11-4z" fill="#f4f4f6"/><path d="M24 44q8-4 16 0" stroke="#ddd" stroke-width="3" fill="none"/><circle cx="27" cy="34" r="2" fill="#222"/><circle cx="37" cy="34" r="2" fill="#222"/><path d="M23 29l7-1M41 29l-7-1" stroke="#ddd" stroke-width="2.5" stroke-linecap="round"/></symbol>
+ <symbol id="s-gaspar" viewBox="0 0 64 64"><path d="M14 24q18-22 36 0z" fill="#b3261e"/><rect x="14" y="20" width="36" height="7" rx="3" fill="#ffc83d"/><circle cx="32" cy="23" r="2.5" fill="#2a76d2"/><circle cx="32" cy="38" r="13" fill="#f3c9a6"/><path d="M18 40c0 14 7 21 14 21s14-7 14-21c-3 4-7 5-9 3-3 2-7 2-10 0-2 2-6 1-9-3z" fill="#a0522d"/><path d="M25 45q7-3 14 0" stroke="#7a3a1e" stroke-width="3" fill="none"/><circle cx="27" cy="36" r="2" fill="#222"/><circle cx="37" cy="36" r="2" fill="#222"/><path d="M19 30q2-6 6-6M45 30q-2-6-6-6" stroke="#a0522d" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="s-baltasar" viewBox="0 0 64 64"><path d="M12 26q0-18 20-18t20 18z" fill="#0f7a3d"/><path d="M14 24q18-8 36 0" stroke="#ffc83d" stroke-width="3" fill="none"/><path d="M32 4l4 6h-8z" fill="#ffc83d"/><circle cx="32" cy="16" r="3.5" fill="#c8102e" stroke="#ffc83d" stroke-width="1.5"/><circle cx="32" cy="38" r="14" fill="#5a3520"/><path d="M19 42c1 12 7 18 13 18s12-6 13-18c-3 3-6 4-8 2-3 2-7 2-10 0-2 2-5 1-8-2z" fill="#1d1d22"/><circle cx="27" cy="36" r="2.3" fill="#fff"/><circle cx="37" cy="36" r="2.3" fill="#fff"/><circle cx="27" cy="36" r="1.2" fill="#111"/><circle cx="37" cy="36" r="1.2" fill="#111"/><path d="M26 47q6 4 12 0" stroke="#e7b6a0" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="40" r="2" fill="#ffc83d"/><circle cx="46" cy="40" r="2" fill="#ffc83d"/></symbol>
+</svg>
+
+<canvas class="snow" id="snow"></canvas>
+<audio id="song" src="assets/cancion.mp3" loop preload="auto"></audio>
+<div class="vinyl" id="vinyl"><div class="disc"><img src="assets/avatar.jpg" alt=""></div></div>
+<main class="wrap">
+ <div class="stars"><h1>Carta a los Reyes <span class="fix"><span class="cal">Cal</span>vos<span class="patch">Magos</span></span></h1></div>
+ <article class="paper" id="paper"></article>
+ <div class="foot">Fotos: Unsplash y el propio autor de la carta · Ningún camello ha sufrido daños</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const G=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+const sp=(id,w=24,h=w)=>`<svg class="sp" width="${w}" height="${h}"><use href="#s-${id}"/></svg>`;
+function toast(t){const T=$('#toast');T.textContent=t;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),2400)}
+
+const gifts=[
+ {imgs:["assets/smaug-oro-1.jpg#c","assets/smaug-oro-2.jpg#c","assets/smaug-1.jpg","assets/smaug-2.jpg","assets/smaug-3.jpg"],t:"Busto de Smaug «The Golden» · Weta Workshop",p:"€€€€ · ~550 € + impuestos",d:"Smaug cubierto de oro, como cuando sale de la montaña de tesoros. Edición limitada de 900 unidades, de Weta Workshop (los de los efectos especiales de las películas). Si no queda, vale el Smaug normal, «The Terrible».",l:[["Smaug The Golden (Weta)","https://www.wetanz.com/eu/smaug-the-golden-bust"],["Smaug The Terrible (Weta)","https://www.wetanz.com/eu/smaug-the-terrible-bust-edition"],["Smaug The Golden en Xtralife","https://www.xtralife.com/producto/busto-smaug-the-golden-el-hobbit-weta-workshop-figuras-premium-edicion-estandar/108781"],["Smaug normal en Xtralife","https://www.xtralife.com/producto/busto-smaug-la-desolacion-de-smaug-el-hobbit-weta-workshop-figuras-premium-edicion-estandar/108780"]],alt:"Plan B: el busto normal, «The Terrible» (~460 € + impuestos en Weta)."},
+ {imgs:["assets/slay-the-spire.jpg","assets/sts-2.jpg"],t:"Slay the Spire: el juego de mesa (en español)",p:"€€€ · preventa",d:"La tercera impresión en castellano, con el contenido desbloqueado en el Kickstarter. En español se agota enseguida: está en preventa con fecha orientativa a finales de noviembre de 2026. Cooperativo, de 1 a 4 jugadores.",l:[["Dungeon Marvels (preventa)","https://dungeonmarvels.com/slay-the-spire-el-juego-de-mesa-pack-de-correccion-80168.html"],["Kaburi","https://www.kaburi.es/slay-the-spire.html"]],alt:"Versión barata: no hay. Si está agotado, apuntadme a la lista de espera."},
+ {imgs:["assets/escape-2.jpg","assets/escape.jpg"],t:"Escape room de miedo para todos",p:"€€€ (entrada de grupo)",d:"The Dark Machine (C. Lopán 32, Almería): <i>Escalofrío</i> o <i>Killer Circus</i>, versión de 80 min. Uno de miedo de verdad, con actor que asuste. Plan de familia.",l:[["The Dark Machine",G("The Dark Machine Escape Room Almería")]],alt:"Versión barata: la misma sala en su versión de 60 min."},
+ {imgs:["assets/cueva.jpg","assets/cueva-2.jpg","assets/cueva-3.jpg"],t:"Espeleología: Cueva del Tesoro (4-5 h)",p:"~70 €",d:"Cuevas de Sorbas: gateras, cristal de yeso, todo guiado y con casco. Claustrofobia sí, morir no. Ya tengo el Cave Crawler VR; toca el real.",l:[["Reservar en Yumping","https://www.yumping.com/espeleologia/cuevas-de-sorbas--e2050"],["Cuevas de Sorbas","https://www.andalucia.org/en/sorbas-sports-natur-sport-sorbas-cuevas-de-sorbas"]],alt:"Versión barata: Cueva del Agua (~40 €) o la ruta básica de 2 h (~22 €)."},
+ {imgs:["assets/fe-1.jpg#c","assets/fe-2.jpg#c"],t:"Fire Emblem: Fortune's Weave · Dagdan Collection (Switch 2)",p:"€€ · edición coleccionista",d:"El Fire Emblem nuevo, exclusivo de Switch 2, en su edición coleccionista: SteelBook, cartas de arte de los personajes, póster-mapa de Dagda en tamaño A1 y libro de arte. Salió el 17 de septiembre de 2026.",l:[["Buscar la Dagdan Collection",G("Fire Emblem Fortune's Weave Dagdan Collection comprar")],["Edición normal",G("Fire Emblem Fortune's Weave Switch 2 comprar")]],alt:"Plan B: la edición normal, si la coleccionista está agotada."},
+ {img:"assets/perro.jpg",pos:"center 62%",t:"Pack para Odensito, el mastín",p:"~50 €",d:"Cama ya tiene. Kong Extreme XXL, alfombra olfativa grande y un lick mat.",l:[["Kong Extreme XXL",G("Kong Extreme XXL comprar España")],["Alfombra olfativa grande",G("alfombra olfativa perro grande")]],alt:"Versión barata: solo el Kong XXL (~20 €)."},
+ {img:"assets/dulces.jpg",t:"Caja Sakuraco de dulces japoneses",p:"~45-50 €",d:"Dulces de pequeños productores de Japón, té y un objeto tradicional. Y practico japonés con los envoltorios.",l:[["sakura.co","https://sakura.co/products"]],alt:"Versión barata: dulces japoneses sueltos de tienda especializada (Umaya), unos 15 €.",l2:["Umaya","https://www.ebay.es/str/umaya"]},
+ {sp:"sweater",t:"Jersey navideño mazo guapo",p:"~30-50 €",d:"De punto y bonito de verdad, no de broma: renos, copos o abetos. Para ir elegante a la cena de Nochebuena.",l:[["Jerséis navideños de punto",G("jersey navideño punto bonito hombre")]],alt:"Versión barata: uno de Primark o Lefties (~15 €)."},
+ {img:"assets/nausicaa.jpg",t:"Nausicaä · Edición Coleccionista",p:"€€€",d:"Lo más Señor de los Anillos del manga: Miyazaki completo, 2 tomos en tapa dura con estuche, más de 1.100 páginas.",l:[["Buscar la Edición Coleccionista",G("Nausicaä del Valle del Viento edición coleccionista Planeta comprar")]],alt:"Versión barata: Nausicaä en tomos normales."},
+ {img:"assets/terror.jpg",t:"Novela corta de terror en edición de lujo",p:"~30-40 €",d:"Tapa dura e ilustrada, de las que se dejan en la estantería para presumir. Por ejemplo, Lovecraft ilustrado por François Baranger (<i>La llamada de Cthulhu</i> o <i>El horror de Dunwich</i>), o un <i>Frankenstein</i> o un <i>Drácula</i> ilustrados.",l:[["Lovecraft ilustrado por Baranger",G("La llamada de Cthulhu ilustrado François Baranger")],["Terror clásico ilustrado",G("Frankenstein Drácula edición ilustrada tapa dura")]],alt:"Versión barata: un clásico de terror en edición especial de bolsillo (~12 €)."},
+ {imgs:["assets/quijote.jpg#c","assets/quijote-2.jpg"],t:"El Quijote · introducción de Jesús G. Maestro",p:"€€ · no negociable",d:"Texto original completo con introducción inédita de Jesús G. Maestro (HarperCollins), con los cantos ilustrados.",l:[["Polifemo","https://www.polifemo.com/libros/el-ingenioso-hidalgo-don-quijote-de-la-mancha/319664/"]]},
+ {img:"assets/manga.jpg",t:"Manga sencillo en japonés (nivel N5, importado)",p:"~10-20 € con envío",d:"Un manga fácil en japonés para practicar y coger ganas de leer, que algo ya voy pillando. Que tenga furigana y frases cortas: <i>Yotsuba&!</i> (よつばと!), una niña muy rara descubriendo el mundo, o <i>Chi's Sweet Home</i> (チーズスイートホーム), un gatito perdido. Tomo 1 en edición japonesa.",l:[["Yotsuba&! tomo 1 (JP)",G("よつばと! 1巻")],["Chi's Sweet Home tomo 1 (JP)",G("チーズスイートホーム 1巻")]],alt:"Versión fácil: otro manga sencillo para principiantes que elijáis vosotros, mientras sea en japonés."},
+ {img:"assets/carbon.jpg",t:"Carbón dulce",p:"~5 € · obligatorio",d:"Me lo pido yo, por si acaso. Tradición.",l:[["Carbón dulce artesano",G("carbón dulce artesano")]]}
+];
+
+/* ---------- personajes ---------- */
+const U={
+ me:{n:'Melchor',av:'melchor',v:110},
+ ga:{n:'Gaspar',av:'gaspar',v:170},
+ ba:{n:'Baltasar',av:'baltasar',v:140},
+ pn:{n:'Papá Noel',av:'santa',v:85},
+ mn:{n:'Mamá Noel',av:'mrs',v:240},
+ el:{n:'Elfo Sindicalista',av:'elf',v:330},
+ pe:{n:'Odensito',av:'img:assets/perro-cara.jpg',v:60},
+ ch:{n:'Espíritu de Chico',av:'img:assets/chico-cara.jpg',v:60}
+};
+const LETTER=['Este año quería mandar mi carta de una forma más original.','Me he portado regular tirando a bien (según a quién preguntéis). Os pongo los regalos del más caro al más barato, para que os dé el infarto al principio y luego vayáis respirando.','Debajo de cada regalo se ha colado gente opinando. Yo no les he invitado.'];
+const NOTE=[
+ 'El más caro de la carta, y con diferencia: Smaug de oro, de Weta. Un dragón tamaño «¿dónde narices pongo esto?». Si no queda el de oro, el normal.',
+ 'Slay the Spire, el juego de mesa en español. Es más difícil de encontrar que a Gaspar en una cabalgata. Hay preventa: el que llegue tarde lo verá en Wallapop a precio de riñón.',
+ 'Un escape room de miedo de verdad, con gritos y un actor que asuste. Y ojalá venga Carlitos, que es un cagón: quiero verle salir por la puerta de emergencia.',
+ 'Meterme en una cueva a gatas. Os adjunto foto de cómo quedaría.',
+ 'El Fire Emblem nuevo para la Switch 2, en edición coleccionista si puede ser.',
+ 'Algo para Odensito, el perro, que se ha portado mejor que yo.',
+ 'Dulces de Japón. No es capricho: es material de estudio.',
+ 'Un jersey navideño bonito, no de broma. Quiero ir a la cena como un señor de anuncio de turrón.',
+ 'Miyazaki completo en tapa dura. Patrimonio de la humanidad.',
+ 'Una novela corta de terror, en edición de lujo. Para leer con la luz encendida.',
+ 'El regalo más importante de esta carta. NO SE NEGOCIA.',
+ 'Un manga sencillito en japonés, nivel principiante, para ver si aprendo y me entran ganas de leer, que algo ya voy pillando.',
+ 'Y por tradición y honestidad: carbón. Me lo pido yo antes de que me lo traigáis.'
+];
+const CM=[
+ [['me','Un dragón que duerme encima de una montaña de oro y no deja que nadie la toque. Por fin alguien que me entiende.'],['ga','¿Esto cabe en el camello o hay que alquilar otro camello solo para el bicho?'],['ba','Un monstruo que vigila la puerta y echa a todo el que se acerca. Como el portero de una discoteca de Marbella cuando me ve llegar.'],['el','46 cm y casi 7 kilos de dragón. Esto no lo envuelve un elfo: lo envuelve un comité.'],['mn','¿Y dónde piensas ponerlo? En el salón no entra. Ni el dragón ni tú, si lo compras.'],['pe','Guau. (Traducción: si es de oro, ¿se puede morder?)'],['ch','Un dragón que se come lo que quiere y nadie le dice nada. Mi ídolo.']],
+ [['el','Un juego donde subes una torre, te mueres y empiezas desde abajo. Eso no es un juego: es mi carrera profesional en el taller.'],['ga','¿Lo más caro de la carta y encima en preventa? Yo traigo incienso y nadie me pide ni el ticket regalo.'],['me','Pagaremos con oro. Como siempre. Porque aquí el único que trae algo útil soy yo.'],['ba','Un juego en el que subes una torre y todo lo que hay dentro te quiere matar. Eso es ser negro y buscar piso de alquiler en Madrid.'],['ch','¿Subir una torre? Yo me escapaba de casa todos los días y nunca necesité cartas para eso.']],
+ [['mn','Si grita, que sea antes de las 11. Hay vecinos y yo tengo migraña desde 1824.'],['pn','Yo cada 24 de diciembre me cuelo de madrugada en millones de casas a oscuras. Eso sí que es un escape room, y sin monitor.'],['ba','¿Un sitio oscuro donde alguien te persigue? Eso es mi experiencia de compras cada vez que entro en El Corte Inglés.'],['el','Actores asustando a gente a oscuras por un sueldo de mierda. Eso es el taller en diciembre, pero con menos luz.']],
+ [['pn','Yo me meto por chimeneas de 30 cm con esta barriga. Una cueva es de primero de Papá Noel.'],['el','Gatear horas por un agujero con casco y linterna. En el taller a eso lo llamamos turno de noche.'],['ga','Mirad la foto: ya tiene cara de haber perdido la linterna y la dignidad.'],['pe','Guau. (Traducción: si se queda atascado en la cueva, su camita es mía. Ya lo he hablado con mi abogado.)'],['ba','Una cueva a oscuras. El único sitio del mundo donde no me sigue el de seguridad, porque no me ve.'],['ch','Cuevas, chimeneas, el contenedor de la esquina… Yo me metía en todas. Y siempre salía con algo en la boca.']],
+ [['el','Estrategia donde si se te muere un soldado, se muere para siempre. Como la plantilla del taller en diciembre.'],['ga','Fire Emblem. Llevo siglos diciendo que mi incienso también es un arma táctica.'],['ba','Los personajes se casan entre batalla y batalla. El único juego donde ligar es más difícil que la guerra.'],['pe','Guau. (Traducción: lo que sea con tal de que apague el PC, que hace un ruido que no me deja dormir.)'],['pn','Ese salió en septiembre. Si nadie se lo ha regalado todavía, es que no le queréis.'],['ch','Estrategia por turnos. La mía era una sola: esperar a que alguien se despistara y llevarme lo que hubiera en la mesa.']],
+ [['pn','Aprobado sin leerlo. Odensito se ha portado mejor que toda la familia junta.'],['pe','GUAU GUAU. (Traducción: el Kong que sea XXL. Los normales los uso de chicle.)'],['mn','El gorro de la foto le duró lo que la foto. Luego se lo comió.'],['el','El Kong lo fabricamos nosotros. Resiste a un mastín, a un niño de cinco años y a una negociación salarial.'],['ba','Odensito tiene chip, cartilla y pasaporte, y nadie le pide los papeles. Yo llevo 2.000 años viniendo cada enero y en Barajas aún me hacen abrir el camello.'],['ch','Odensito, consejo de veterano: si te cogen por la cola, no sueltes la chuleta. Yo me comí una entera boca abajo y en el aire.']],
+ [['ga','Llevo 2.000 años trayendo incienso y nadie lo quiere. Este pide caramelos de Japón y le aplauden.'],['mn','Leer envoltorios no es estudiar japonés, cariño. Igual que ver Netflix no es hacer deporte.'],['me','Mochis. Lo dice como si fuera algo. Yo a su edad comía mirra y no me quejaba.'],['pe','¿Se comen? Me apunto. ¿Se pueden robar de la mesa? Me apunto más.'],['ba','Los dulces vienen de Japón y pasan la aduana sin que nadie les mire. Yo vengo de Oriente con un cofre y me registran hasta la corona.']],
+ [['mn','Por fin un regalo normal. Talla: la que tienes, no la que te crees.'],['pn','Si lleva renos, son los míos. Quiero derechos de imagen y que Rudolph salga por su perfil bueno.'],['el','Ese jersey lo teje un elfo en 14 horas sin descanso. Con lucecitas, 16. Que conste en acta.'],['ba','Los jerséis navideños son como los cuñados: feos, ruidosos y solo salen en diciembre.'],['pe','Guau. (Traducción: yo también quiero jersey. Pero no para fotos, que me conozco a esta familia.)'],['ch','Jersey talla botijo, por favor. Cuando me dejaron con la abuela en el pueblo volví tan redondo que no me cabía ni el collar.']],
+ [['ga','Más de mil páginas. ¿Esto cabe en el camello?'],['ba','Si quitas tu incienso, cabe la FNAC entera.'],['mn','Luego dice que no le cabe nada en la estantería. Normal: la tiene llena de figuras que «no se tocan».']],
+ [['mn','Un libro de miedo para antes de dormir. Luego me llama a las 3 de la mañana porque ha oído un ruido.'],['ba','¿Terror? Yo leo terror todos los días: se llama la sección de comentarios de cualquier noticia sobre la cabalgata.'],['pn','Monstruos con tentáculos que vuelven loco al que los mira. Como yo en un centro comercial el 23 de diciembre.'],['el','Tapa dura e ilustraciones a página completa. Pesa más que mi nómina.'],['pe','Guau. (Traducción: el único terror de esta casa es la aspiradora.)']],
+ [['me','Lo ha escrito en mayúsculas. Esto va en serio.'],['ga','¿Quién es Jesús G. Maestro?'],['ba','Un señor que habla de Cervantes tres horas seguidas. El chaval se lo pone para dormir y se despierta más listo.'],['pn','Yo empecé el Quijote en 1605 y todavía voy por los molinos.'],['pe','Guau. (Traducción: ese libro tan gordo me lo como en una tarde. Literalmente.)'],['ch','Un señor que se escapa de casa a buscar aventuras. Lo de Cervantes es plagio: eso lo hacía yo todos los días.']],
+ [['mn','¿Un manga en japonés? Si en castellano no se lee ni el prospecto del Frenadol.'],['me','¿En japonés? Si no entiende ni las instrucciones de IKEA.'],['ba','Aprender japonés con mangas. Yo aprendí castellano con villancicos y todavía creo que los peces beben de verdad.'],['el','Importado de Japón: aduanas, IVA y tres semanas de espera. Como un patinete, pero en pequeñito.'],['ch','Yo hablaba idiomas: entendía «chuleta», «abuela» y «puerta abierta» en cualquier lengua.']],
+ [['pn','Concedido. Es lo único de la carta que no hay que discutir.'],['el','Carbón tenemos a toneladas. El sindicato lo aprueba por unanimidad.'],['pe','Guau. (Traducción: si el carbón es dulce, también es mío.)'],['me','Se pide el carbón él solo. O es muy honesto o nos está manipulando.'],['ba','Por fin un regalo más negro que yo. Y a este no le para la policía.'],['ch','Carbón dulce. Me lo como yo. Con el envoltorio, como siempre.']]
+];
+/* chats de los Reyes entre regalos: después del regalo i */
+const CHAT={
+ 1:[['me','Chicos, ¿quién le ha dado mi número al chaval?'],['ba','Yo no. Bastante tengo con que en cada cabalgata me sustituya un concejal pintado con betún.'],['ga','Al menos a ti te reconocen. A mí me llaman «el pelirrojo ese».'],['me','Gaspar, la mitad de España no sabe cómo te llamas. Lo siento.'],['ga','Me voy a salir del grupo.'],['sys','Gaspar ha salido del grupo'],['sys','Melchor ha añadido a Gaspar'],['ga','No sé ni salirme bien.']],
+ 4:[['ga','Propongo que este año cambiemos el incienso por la PS5.'],['me','Rechazado. La tradición es la tradición.'],['ba','La tradición también era que yo saliera el último en todos los belenes. Y aquí estamos.'],['ga','Baltasar tiene razón.'],['me','Baltasar siempre tiene razón cuando os conviene a los dos.'],['ba','Y cuando no, también.']],
+ 8:[['ba','Señores, se nos ha colado Papá Noel en la carta.'],['me','Ese gordo siempre igual. Viene el 25, se lleva toda la gloria y a nosotros nos deja la resaca del día 6.'],['ga','Y los niños ya llegan con la ilusión gastada.'],['sys','Papá Noel se ha unido usando un enlace de invitación'],['pn','Os estoy leyendo.'],['me','Hola, Nicolás. Qué alegría.'],['ba','¿Quién ha pasado el enlace?'],['ga','…'],['ba','GASPAR.']],
+ 12:[['ga','¿Os habéis fijado en que al final se pide carbón él solito?'],['ba','Es el único de toda España que se trae el carbón de casa.'],['me','Eso es ahorrarnos trabajo. Le subo un punto.']]
+};
+
+
+const FINAL=[['me','Bueno, majestades. ¿Qué hacemos con esta carta?'],['ga','Yo la quemaría. Un dragón de oro de 550 euros. ¿Nos ha visto cara de bancos?'],['ba','Quemadla, pero sacad antes el Quijote, que ese no se negocia y no quiero que el chaval venga a buscarme a Oriente.'],['pn','Si la quemáis, que no sea en mi chimenea. Sigo atascado del día 25.'],['el','Si se quema, el sindicato exige que no la tenga que barrer un elfo.'],['me','Votación: ¿quemamos la carta y le traemos todo igualmente, para que no sepa a quién darle las gracias?'],['ga','A favor.'],['ba','A favor. Y que los padres digan que ha sido un milagro.'],['pe','Guau. (Traducción: si hay barbacoa con las cenizas, yo me apunto.)'],['ch','¿Barbacoa? Que alguien me guarde una chuleta. Me la como boca abajo, ya sabéis que se me da bien.'],['sys','Melchor ha prendido fuego a la carta'],['me','Hecho. Ha ardido precioso. Mañana compramos todo.'],['ba','Menos el carbón. Ese ya se lo trae él.']];
+/* ---------- pintar ---------- */
+const av=k=>{const u=U[k];return `<div class="av">${u.av.startsWith('img:')?`<img src="${u.av.slice(4)}" alt="" loading="lazy">`:sp(u.av,38)}</div>`};
+const cm=r=>`<div class="cm${r[0]==='ch'?' ghost':''}">${av(r[0])}<div class="bub"><b class="n-${r[0]}">${U[r[0]].n}</b>${r[1]}</div></div>`;
+const chat=list=>`<div class="chat"><div class="chat-h"><div class="gr">${av('me')}${av('ga')}${av('ba')}</div><div style="margin-left:12px"><b>Reyes Magos (oficial)</b><small>Melchor, Gaspar, Baltasar${['pn','el','pe','ch'].filter(k=>list.some(m=>m[0]===k)).map(k=>', '+U[k].n).join('')}</small></div></div><div class="chat-b">${list.map(m=>m[0]==='sys'?`<div class="cmsg sys">${m[1]}</div>`:`<div class="cmsg ${m[0]==='ba'?'r':''}${m[0]==='ch'?' gmsg':''}"><b class="n-${m[0]}">${U[m[0]].n}</b>${m[1]}</div>`).join('')}</div></div>`;
+const today=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+let h=`<div class="postal"><div>${sp('baltasar',52)}<br>CORREO REAL</div></div><div class="date hand">Almería, ${today}</div><div class="dear hand">Queridos Reyes Magos:</div><div class="letter hand">${LETTER.map(p=>`<p>${p}</p>`).join('')}</div>`;
+gifts.forEach((g,i)=>{const r=((i*37)%7-3)*.7;
+ h+=`<section class="item" data-g="${i}"><div class="num hand">${i+1}. ${g.t} <small>${i===0?'(el más caro)':i===gifts.length-1?'(el más barato)':''}</small></div><p class="hand" style="font-size:23px;line-height:30px">${NOTE[i]}</p>
+ <figure class="pola" style="--r:${r}deg"><span class="tape"></span>${g.imgs?`<div class="car">${g.imgs.map((u,j)=>`<img class="${j?'':'on'}" src="${u.replace('#c','')}" alt="" loading="lazy" style="${u.endsWith('#c')?'object-fit:contain;background:#fff':''}">`).join('')}<div class="dots">${g.imgs.map((u,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div></div>`:g.img?`<img src="${g.img}" alt="" loading="lazy" style="object-position:${g.pos||'center'};object-fit:${g.fit||'cover'};background:#fff">`:`<div class="gfx">${sp(g.sp,140)}</div>`}<figcaption>${['¡Esto!','Por favor','Mirad qué bonito','Sí, este','Este mismo','Atención'][i%6]}</figcaption></figure>
+ <div class="info"><span class="price">${g.p}</span><div>${g.d}</div>${g.l.map(l=>`<a class="lnk" href="${l[1]}" target="_blank" rel="noopener">${sp('link',18)}${l[0]}</a>`).join('')}${g.alt?`<div class="alt">${sp('coin',22)}<div>${g.alt}${g.l2?` <a href="${g.l2[1]}" target="_blank" rel="noopener">${g.l2[0]}</a>`:''}</div></div>`:''}</div>
+ <div class="cm-h">Se han colado en la carta:</div>${CM[i].map(cm).join('')}</section>`;
+ if(CHAT[i])h+=chat(CHAT[i]);
+});
+h+=`<div class="sign hand">Gracias, Majestades. Os dejo turrón en la mesa y agua para los camellos. El carbón, ya sabéis.<br><br>Un abrazo de vuestro fiel súbdito,<br><b>el de Almería que pide el Quijote</b></div><p class="pd hand">P. D.: Familia, poneos de acuerdo entre vosotros para no repetir regalos.</p>${chat(FINAL)}`;
+$('#paper').innerHTML=h;document.body.insertAdjacentHTML('beforeend',`<svg class="deco holly" style="position:fixed;left:-14px;bottom:-12px;transform:rotate(20deg)"><use href="#s-holly"/></svg>`);
+
+
+/* ---------- sonido sintetizado ---------- */
+let AC=null,on=true;
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f,t0,d,type='square',vol=.06,f2){if(!on)return;const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+d);
+ g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(vol,a.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.02)}
+const sfx={
+ bell(){[1319,1760,2637].forEach((f,i)=>tone(f,i*.07,.5,'sine',.08))},
+ trombone(){[392,370,349,294].forEach((f,i)=>tone(f,i*.32,i<3?.3:.9,'sawtooth',.05,i<3?f*.97:f*.85))},
+ voice(base){for(let i=0;i<9;i++)tone(base*(1+Math.random()*.9),i*.075,.06,'square',.05)},
+ _song(){const N={E:659,G:784,C:523,D:587,F:698,A:880,B:494},s='EEE-EEE-EGCDE---FFFFFEEEEDDEDG---';let t=0;for(const ch of s){if(ch!=='-')tone(N[ch],t,.18,'triangle',.05);t+=.16}return t}
+};
+
+
+/* ---------- carrusel ---------- */
+setInterval(()=>document.querySelectorAll('.car').forEach(c=>{const im=[...c.querySelectorAll('img')],d=[...c.querySelectorAll('.dots i')],k=im.findIndex(x=>x.classList.contains('on')),n=(k+1)%im.length;im[k].classList.remove('on');d[k].classList.remove('on');im[n].classList.add('on');d[n].classList.add('on')}),3200);
+/* ---------- música: tu canción + vinilo + notas ---------- */
+const song=$('#song'),vin=$('#vinyl');let noteIv=null;
+function spawnNote(){const r=vin.getBoundingClientRect(),n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('class','note');
+ n.innerHTML=`<use href="#s-${Math.random()<.5?'note':'note1'}"/>`;const c=['#ffc83d','#ff5a6a','#ffffff','#7fe0a0'][Math.random()*4|0];n.style.color=c;n.style.filter=`drop-shadow(0 0 6px ${c})`;
+ n.style.left=(r.left+r.width/2-15)+'px';n.style.top=(r.top+r.height/2-15)+'px';
+ n.style.setProperty('--dx',(-40-Math.random()*130)+'px');n.style.setProperty('--dy',-(50+Math.random()*190)+'px');n.style.setProperty('--rt',(Math.random()*80-40)+'deg');n.style.setProperty('--s',(.9+Math.random()*.9).toFixed(2));n.style.setProperty('--d',(1.4+Math.random()*1.2).toFixed(2)+'s');
+ document.body.appendChild(n);setTimeout(()=>n.remove(),2800)}
+function playing(on){vin.classList.toggle('on',on);clearInterval(noteIv);if(on)noteIv=setInterval(spawnNote,380)}
+song.volume=.8;song.addEventListener('play',()=>playing(true));song.addEventListener('pause',()=>playing(false));
+let starting=false;const tryPlay=()=>{if(!song.paused||starting)return;starting=true;song.play().then(()=>{starting=false}).catch(()=>{starting=false})};
+tryPlay();['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,tryPlay,{passive:true}));
+
+setTimeout(()=>toast('Melchor, Gaspar y Baltasar están leyendo tu carta'),900);
+
+/* ---------- nieve continua ---------- */
+(()=>{const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.round(innerWidth/5)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.8+Math.random()*2.6,v:.6+Math.random()*1.4,w:Math.random()*6}))};rs();addEventListener('resize',rs);
+ setInterval(()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(150,180,220,.55)';fl.forEach(f=>{f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()})},33)})();
+}
+</script>
+</body>
+</html>
